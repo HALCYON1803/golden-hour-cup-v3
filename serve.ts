@@ -2,6 +2,7 @@
 // entry can be played locally without a build step:
 //   node serve.ts [--port 8080]
 // Serves game/ on http://localhost:8080 and refuses every path outside it.
+// The four screenshots live at /?shot=cover|momentum|powershot|fulltime&seed=1.
 import { createReadStream, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, normalize, resolve, sep } from 'node:path';

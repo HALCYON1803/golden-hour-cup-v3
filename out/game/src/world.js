@@ -2,9 +2,10 @@
 // about pixels — it moves players, counts passes, fires shots and ends the
 // game — and the renderer paints whatever state it finds here.
 import {
-  STEP, MATCH_SECONDS, PASSES_FOR_POWER, SQUAD_HOME, SQUAD_AWAY,
+  STEP, MATCH_SECONDS, PASSES_FOR_POWER, POWER_SHOT_CHANCE, SQUAD_HOME, SQUAD_AWAY,
   PITCH, GOAL,
 } from './config.js';
+import { chance } from './random.js';
 
 export const PHASE_TITLE = 'title';
 export const PHASE_PLAY = 'play';
@@ -178,13 +179,13 @@ export function createWorld(rnd) {
     state.stats.shotsHome += 1;
     state.momentum = 0;
     state.powerReady = false;
-    const chance = power ? 0.86 : Math.max(0.12, 0.55 - dist / 1400);
+    const hitChance = power ? POWER_SHOT_CHANCE : Math.max(0.12, 0.55 - dist / 1400);
     state.ball.flying = true;
     state.ball.trail = [];
     state.ball.vx = (GOAL.cx + (rnd() * 120 - 60) - state.ball.x) / 14;
     state.ball.vy = (GOAL.top + 18 - state.ball.y) / 14;
     state.holder = 'loose';
-    if (rnd() < chance) {
+    if (chance(rnd, hitChance)) {
       state.scoreHome += 1;
       state.flash = 2.2;
       state.headline = power ? 'POWER SHOT!' : 'GOAL!';
@@ -193,7 +194,7 @@ export function createWorld(rnd) {
       afterKickoff();
       return EVENT_GOAL_HOME;
     }
-    if (rnd() < 0.55) {
+    if (chance(rnd, 0.55)) {
       state.stats.savesAway += 1;
       state.ticker = 'SAVED — Rell gets a glove to it! Corner? No — play on.';
     } else {
@@ -292,7 +293,7 @@ export function createWorld(rnd) {
     // Ember's own threat: every so often Okafor gets a look and tests our keeper.
     if (Math.floor(state.clock / 60) % 7 === 3 && Math.floor((state.clock - dt * 30) / 60) !== Math.floor(state.clock / 60)) {
       state.stats.shotsAway += 1;
-      if (rnd() < 0.3) {
+      if (chance(rnd, 0.3)) {
         state.scoreAway += 1;
         state.ticker = `OKAFOR SCORES — the danger man strikes. ${state.scoreHome}–${state.scoreAway}.`;
         afterKickoff();

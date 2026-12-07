@@ -32,6 +32,16 @@ flies with a trail, the keeper dives, and it almost always goes in.
   alone as well as keyboard.
 - Open `game/index.html` in a desktop browser — no network, no build step.
 
+## Play it locally
+
+```sh
+node serve.ts            # game/ on http://localhost:8080
+```
+
+The four screenshots are the game's own staged scenes, at
+`/?shot=cover|momentum|powershot|fulltime&seed=1`. The dossier is built with
+`MAKEFUN_OUTPUT_DIR=out node main.ts`.
+
 ## Screenshots
 
 1. **Cover** — kick-off at golden hour, you are J. Lark 11.

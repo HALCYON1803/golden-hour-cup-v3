@@ -17,6 +17,11 @@ export function pickInt(rnd, min, max) {
   return min + Math.floor(rnd() * (max - min + 1));
 }
 
+/** True with probability `p` (0..1), from `rnd`. */
+export function chance(rnd, p) {
+  return rnd() < p;
+}
+
 /** One element of `list`, by `rnd`. */
 export function pickOne(rnd, list) {
   return list[Math.floor(rnd() * list.length)];

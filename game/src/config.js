@@ -15,6 +15,9 @@ export const AWAY = { code: 'EMB', name: 'EMBER ROVERS', short: 'Ember Rovers' }
 // The one rule: three good passes fill the meter, and the next shot is a
 // power shot. Lose the ball and the meter empties.
 export const PASSES_FOR_POWER = 3;
+// A power shot from a full meter almost always flies in; an ordinary shot
+// from distance is a hope, not a plan.
+export const POWER_SHOT_CHANCE = 0.86;
 
 // The story of the final, minute by minute. The staged screenshots and the
 // full-time card both read this table, never a second copy.

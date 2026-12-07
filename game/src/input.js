@@ -1,5 +1,5 @@
-// Keyboard and mouse for Golden Hour Cup: WASD or arrows to move, X to pass,
-// Space to shoot, Shift to dribble, R to restart, P to pause. The three big
+// Keyboard and mouse for Golden Hour Cup: WASD or arrows to move, X (or Z)
+// to pass, Space to shoot, Shift to dribble, R to restart, P to pause. The three big
 // buttons at the bottom are real buttons too — a click on one is the same
 // action as its key, so the game plays with mouse alone as well.
 export const ACTION_PASS = 1;
@@ -22,7 +22,7 @@ export function createInput(canvas, buttonRects) {
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(e.code)) e.preventDefault();
     if (e.repeat) return;
     keys.add(e.code);
-    if (e.code === 'KeyX') actions |= ACTION_PASS;
+    if (e.code === 'KeyX' || e.code === 'KeyZ') actions |= ACTION_PASS;
     if (e.code === 'Space') actions |= ACTION_SHOOT;
     if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') actions |= ACTION_DRIBBLE;
     if (e.code === 'Enter') actions |= ACTION_CONFIRM;
